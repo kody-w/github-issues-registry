@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kody-w/github-issues-registry/schemas/receipt-v1.schema.json",
+  "title": "GitHub Issues Registry Receipt v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema",
+    "id",
+    "request_id",
+    "revision_id",
+    "operation",
+    "resource",
+    "artifact",
+    "submission",
+    "acceptance",
+    "status"
+  ],
+  "properties": {
+    "schema": {"const": "github-issues-registry/receipt-v1"},
+    "id": {"type": "string", "minLength": 8},
+    "request_id": {"type": "string"},
+    "revision_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "operation": {
+      "enum": ["create", "update", "delete", "restore"]
+    },
+    "resource": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"type": "string"},
+        "id": {"type": "string"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["algorithm", "digest"],
+      "properties": {
+        "algorithm": {"type": "string"},
+        "digest": {"type": "string"}
+      }
+    },
+    "submission": {
+      "type": "object",
+      "required": ["github_id", "issue_number"],
+      "properties": {
+        "github_id": {"type": ["integer", "string"]},
+        "github_login": {"type": "string"},
+        "issue_number": {"type": "integer"}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["github_id", "checks"],
+      "properties": {
+        "github_id": {"type": ["integer", "string"]},
+        "github_login": {"type": "string"},
+        "checks": {"type": "array", "items": {"type": "string"}},
+        "workflow_run": {"type": "string"}
+      }
+    },
+    "previous_receipt": {"type": ["string", "null"]},
+    "status": {"enum": ["active", "deleted", "retired", "revoked"]}
+  }
+}
+

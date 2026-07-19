@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kody-w/github-issues-registry/schemas/lifecycle-v1.schema.json",
+  "title": "GitHub Issues Registry Lifecycle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "resources"],
+  "properties": {
+    "schema": {"const": "github-issues-registry/lifecycle-v1"},
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status",
+          "digest",
+          "latest_receipt",
+          "owner_github_id"
+        ],
+        "properties": {
+          "status": {"enum": ["active", "deleted", "retired", "revoked"]},
+          "version": {"type": "string"},
+          "digest": {"type": "string"},
+          "latest_receipt": {"type": "string"},
+          "owner_github_id": {"type": ["integer", "string"]},
+          "owner_github_login": {"type": "string"},
+          "updated_at": {"type": "string"}
+        }
+      }
+    }
+  }
+}
+

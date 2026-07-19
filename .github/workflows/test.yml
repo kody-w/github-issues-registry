@@ -1,0 +1,25 @@
+name: Conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schemas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pytest
+      - run: python -m json.tool schemas/command-v1.schema.json > /dev/null
+      - run: python -m json.tool schemas/receipt-v1.schema.json > /dev/null
+      - run: python -m json.tool schemas/lifecycle-v1.schema.json > /dev/null
+      - run: pytest -q

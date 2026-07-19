@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kody-w/github-issues-registry/schemas/command-v1.schema.json",
+  "title": "GitHub Issues Registry Command v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request_id",
+    "idempotency_key",
+    "operation",
+    "resource",
+    "preconditions",
+    "payload"
+  ],
+  "properties": {
+    "schema": {"const": "github-issues-registry/command-v1"},
+    "request_id": {"type": "string", "minLength": 8, "maxLength": 128},
+    "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128},
+    "operation": {
+      "enum": ["create", "read", "update", "delete", "restore"]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"type": "string", "minLength": 1},
+        "id": {"type": "string", "minLength": 1}
+      }
+    },
+    "preconditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "if_match": {"type": "string"},
+        "if_none_match": {"const": "*"}
+      }
+    },
+    "payload": {"type": "object"},
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"}
+      }
+    }
+  }
+}
+

@@ -1,0 +1,19 @@
+{
+  "schema": "github-issues-registry/adapter-v1",
+  "name": "rar",
+  "repository": "kody-w/RAR",
+  "command_schema": "rar-change-request/1.0",
+  "receipt_schema": "rar-receipt/1.0",
+  "lifecycle_schema": "rar-agent-lifecycle/1.0",
+  "canonical_branch": "main",
+  "resource_kind": "agent",
+  "identity": "GitHub numeric user ID plus @publisher/slug_agent",
+  "byte_algorithm": "sha256-lf-v1",
+  "approval_permission": ["maintain", "admin"],
+  "reference_workflows": [
+    ".github/workflows/process-issues.yml",
+    ".github/workflows/approve-agent.yml",
+    ".github/workflows/notary-policy.yml"
+  ]
+}
+
